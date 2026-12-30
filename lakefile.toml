@@ -1,0 +1,26 @@
+name = "Grounding"
+version = "0.1.0"
+description = "The pure logic of ground, and regress along well-founded dependence"
+keywords = ["logic", "grounding", "metaphysics"]
+homepage = "https://github.com/moenarch-research/grounding"
+license = "Apache-2.0"
+licenseFiles = ["LICENSE"]
+defaultTargets = ["Grounding"]
+testDriver = "GroundingTest"
+lintDriver = "batteries/runLinter"
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "Grounding"
+
+[[lean_lib]]
+name = "GroundingTest"
+globs = ["GroundingTest.+"]
