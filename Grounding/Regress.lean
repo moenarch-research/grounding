@@ -58,6 +58,7 @@ def Transmits (r : α → α → Prop) (base active : α → Prop) : Prop :=
 
 /-! ### Grounding has a source -/
 
+/-- Something is grounded iff a finite chain, possibly of length zero, leads to it from the base. -/
 theorem grounded_iff_exists_source :
     Grounded r base x ↔ ∃ s, base s ∧ Relation.ReflTransGen r s x := by
   constructor
@@ -84,6 +85,7 @@ theorem acc_grounded_source (hx : Acc r x) : Grounded r (Source r) x := by
 
 /-! ### Least and only solution of the local rule -/
 
+/-- What is grounded follows the local rule. -/
 theorem transmits_grounded : Transmits r base (Grounded r base) := fun _ =>
   ⟨fun h => match h with
     | .base h => .inl h
@@ -114,6 +116,7 @@ def transmission (r : α → α → Prop) (base : α → Prop) : Set α →o Set
   toFun S := {x | base x ∨ ∃ y, r y x ∧ y ∈ S}
   monotone' _ _ h _ := Or.imp_right fun ⟨y, hyx, hy⟩ => ⟨y, hyx, h hy⟩
 
+/-- The assignments that follow the local rule are the fixed points of transmission. -/
 theorem transmits_iff_isFixedPt {S : Set α} :
     Transmits r base (· ∈ S) ↔ Function.IsFixedPt (transmission r base) S := by
   rw [Function.IsFixedPt, Set.ext_iff]
