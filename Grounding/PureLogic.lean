@@ -156,6 +156,7 @@ namespace Consistent
 variable (hS : Consistent S)
 include hS
 
+/-- From consistent assumptions no strict ground of an atom in itself can be derived. -/
 theorem not_strictlyGrounds_self (A : Atom) : ¬ StrictlyGrounds S A A := fun h =>
   let ⟨s, hs⟩ := hS; hs (.nonCircularity s h)
 
