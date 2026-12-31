@@ -4,6 +4,8 @@
 
 Ground, dependence and regress in Lean 4.
 
+**[Tour with examples](https://moenarch-research.github.io/grounding/)** · [all definitions and theorems](https://moenarch-research.github.io/grounding/reference/)
+
 ## Contents
 
 | Module | What it covers |
@@ -29,6 +31,10 @@ Then `import Grounding`, or a single module. Version 0.1.0 is built with Lean 4.
 
 The theorems are about relations and derivations. None of them says that a particular relation is well-founded. Fine’s fact semantics and his completeness theorem are not formalised.
 
+## Related work
+
+We searched GitHub for “pure logic of ground”, “strict partial ground” and “grounding” together with metaphysics, and found no other Lean project on the logic of ground. Mathlib has the notions used for regresses: accessible elements, well-founded relations and least fixed points.
+
 ## Checks
 
 CI builds the library with warnings as errors, runs the Batteries linters, and replays the proofs with `leanchecker`. A test makes sure that every declaration uses at most Lean’s standard axioms `propext`, `Classical.choice` and `Quot.sound`, so there is no `sorry`.
@@ -44,6 +50,10 @@ lake test
 lake lint
 lake check --paranoid # slow, needs bubblewrap
 ```
+
+## References
+
+* K. Fine, *The pure logic of ground*, The Review of Symbolic Logic 5 (2012), 1–25
 
 ## Origin
 
